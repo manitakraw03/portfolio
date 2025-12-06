@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title> MANIKANDAN S | Portfolio</title>
+
+<style>
+/* -------- COLORFUL ANIMATED BACKGROUND -------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(120deg, #0a0a0a, #160032, #440018, #002f49);
+  background-size: 300% 300%;
+  animation: bgMove 14s infinite alternate ease-in-out;
+  color: #fff;
+  overflow-x: hidden;
+}
+@keyframes bgMove {
+  0% { background-position: 0% 20%; }
+  50% { background-position: 100% 80%; }
+  100% { background-position: 0% 20%; }
+}
+
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+  padding-top: 30px;
+}
+
+/* -------- GLASS NAV -------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+  padding: 12px 28px;
+  border-radius: 16px;
+  z-index: 10;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+nav a {
+  text-decoration: none;
+  color: #e2e2e2;
+  margin-left: 20px;
+  font-weight: 600;
+  transition: .3s;
+}
+nav a:hover { color: #ff006a; transform: scale(1.04); }
+
+/* -------- HERO -------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 0;
+  gap: 30px;
+}
+.hero-img {
+  width: 330px;
+  height: 430px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(255, 0, 111, 0.45);
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .7s;
+}
+.hero-img:hover img {
+  transform: scale(1.08) rotate(2deg);
+}
+.hero h1 { font-size: 40px; margin-bottom: 6px; }
+.hero h2 {
+  font-size: 22px;
+  height: 32px;
+  overflow: hidden;
+  color: #ff90ff;
+}
+.typewriter {
+  border-right: 2px solid #ff47b5;
+  animation: cursorBlink .65s infinite;
+}
+@keyframes cursorBlink { 50% { border-color: transparent; } }
+
+.hero p { color: #d7d7d7; max-width: 460px; margin: 12px 0; }
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #ff0a87, #ff4800);
+  box-shadow: 0 0 15px rgba(255, 25, 120, 0.6);
+  transition: .25s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 25, 119, 0.9);
+}
+
+/* -------- CARDS WITH GLOW -------- */
+section {
+  background: rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 35px;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 0 18px rgba(255,255,255,0.07);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s cubic-bezier(.2, .85, .32, 1.2);
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+.skills {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 65px;
+}
+
+.skill-card {
+  background: #111;
+  padding: 20px;
+  width: 150px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 12px rgba(255, 0, 0, 0.3);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.skill-card img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 12px;
+}
+
+.skill-card p {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.09);
+  box-shadow: 0px 0px 20px rgba(255, 0, 0, 0.7);
+}
+
+
+
+/* -------- EDUCATION -------- */
+#education {
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 35px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 18px rgba(255,255,255,0.07);
+}
+
+.edu-card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 14px;
+  transition: .35s;
+}
+.edu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px rgba(255, 25, 120, 0.55);
+  background: rgba(255,255,255,0.22);
+}
+#education h2 {
+  margin-bottom: 10px;
+}
+#education h3 {
+  margin: 0;
+  color: #ff9dff;
+}
+#education p {
+  margin: 5px 0;
+  color: #e6e6e6;
+  font-size: 14px;
+}
+
+
+/* -------- PROJECTS -------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.project {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.1);
+  transition: .35s;
+}
+.project:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 28px rgba(255,80,120,0.4);
+}
+.project img {
+  width: 100%;
+  height: 160px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+/* -------- SOCIAL ICONS -------- */
+.socials {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+.socials a {
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.16);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  transition: .28s;
+}
+.socials a:hover {
+  transform: translateY(-5px) scale(1.12);
+  background: #ff006a;
+  box-shadow: 0 0 16px rgba(255,0,106,.9);
+}
+.socials svg { fill: #fff; width: 22px; }
+
+/* -------- FOOTER -------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin: 40px 0 15px;
+  color: #bbbbbb;
+}
+
+
+.social-links {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.social {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.social:hover {
+  transform: scale(1.25) rotate(8deg);
+}
+
+/* Individual Hover Colours */
+.instagram:hover { background: #E4405F; }
+.facebook:hover { background: #4267B2; }
+.twitter:hover { background: #000; } /* X brand */
+.linkedin:hover { background: #0077B5; }
+.github:hover { background: #333; } /* GitHub */
+.whatsapp:hover { background: #25D366; }
+
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- NAV -->
+<nav>
+  <strong> MANIKANDAN S</strong>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#Education ">Education</a>
+    <a href="#contact">Contact</a>
+
+  </div>
+</nav> 
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img">
+    <img id="heroSlide" src="img1.jpg" alt="">
+  </div>
+  <div>
+    <h1> MANIKANDAN S</h1> <br>
+    <h2><span id="typeWriter" class="typewriter"></span></h2>
+    <p style="line-height: 25px;"> I'am BCA graduate & Python Full Stack Developer skilled in Django, HTML, CSS, JavaScript and SQL. Passionate about creating dynamic and responsive web applications.</p><br>
+    <a class="btn" href="Manikandan_resume.pdf"  download>Download Resume</a>
+    
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p style="line-height: 25px;"> I'am Mnaikandan, BCA graduate with strong knowledge in Python Full Stack Development, completed a 6-month intensive training program. Skilled in Python, Django, HTML, CSS, JavaScript, andSQL. Able to build responsive web applications and solve technical problems efficiently.Seeking an entry-level IT/Developer role to apply and grow technical skills.</p>
+</section>
+
+<section id="skills" class="skills">
+  <h2 class="section-title">Skills and Tools</h2>
+  <div class="skills-container">
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+      <p>HTML</p>
+    </div>
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+      <p>CSS</p>
+    </div>
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+      <p>JavaScript</p>
+    </div>
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+      <p>MySQL</p>
+    </div>
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django">
+      <p>Django</p>
+    </div>
+
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      <p>Python</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <img src="img6.png">
+      <h3>Portfolio Website</h3>
+      <p>A responsive portfolio built with HTML, CSS, JavaScript.</p>
+    </div>
+    <div class="project">
+      <img src="img7.png">
+      <h3>E-commerce website (Demo)</h3>
+      <p> A responsive E-commerce site build with Python and Django   .</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- EDUCATION -->
+<section id="Education">
+  <h2>Education</h2>
+
+  <div class="edu-card">
+    <h3>Bachelor of Computer Applications (BCA)</h3>
+    <p><strong>2022 – 2025</strong> — Sri Aravindar Arts and Science College, Sedar, Villupuram</p>
+    <p><strong>CGPA:</strong> 7.1</p>
+  </div>
+
+  <div class="edu-card">
+    <h3>Higher Secondary Certificate (HSC)</h3>
+    <p><strong>2021 – 2022</strong> — ICGHSS, Pondicherry ( TN State Board)</p>
+    <p><strong>Percentage:</strong> 65%</p>
+  </div>
+
+  <div class="edu-card">
+    <h3>Secondary School Leaving Certificate (SSLC)</h3>
+    <p><strong>2019 – 2020</strong> — ICGHSS, Pondicherry ( TN State Board)</p>
+    <p><strong>Percentage:</strong> 50%</p>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Puducherry | Email: manikandanofficial46@gmail.com | Phone: +91 80720 42648</p>
+
+  <div class="social-links">
+
+  <a href="https://www.instagram.com/mani_takraw?igsh=MTAxbmllem0xMzdxcw==" target="_blank" class="social instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="https://www.facebook.com/share/1EZswnN7ZB/" target="_blank" class="social facebook">
+    <i class="fa-brands fa-facebook"></i>
+  </a>
+
+  <!-- 🆕 Twitter → X logo (updated) -->
+  <a href="YOUR_TWITTER_LINK" target="_blank" class="social twitter">
+    <i class="fa-brands fa-x-twitter"></i>
+  </a>
+
+  <a href="https://www.linkedin.com/in/manikandan-s-4a962436a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social linkedin">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+
+  <!-- 🆕 GitHub Added -->
+  <a href="https://github.com/manitakraw03" target="_blank" class="social github">
+    <i class="fa-brands fa-github"></i>
+  </a>
+
+  <a href="https://wa.me/918072042648?text=manikandan" target="_blank" class="social whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+</div>
+
+</section>
+
+<footer>© 2025 S Manikandan — Crafted with passion</footer>
+
+</div>
+
+<script>
+/* ---- TYPEWRITER TEXT ---- */
+const titles = ["Python Full-Stack Developer", "Django Developer", "Web Application Builder"];
+let t = 0, idx = 0;
+function type() {
+  const txt = titles[t].slice(0, ++idx);
+  document.getElementById("typeWriter").innerText = txt;
+  if (idx === titles[t].length) { setTimeout(() => { idx = 0; t = (t + 1) % titles.length; type(); }, 1500); }
+  else setTimeout(type, 90);
+}
+type();
+
+/* ---- IMAGE SLIDESHOW ---- */
+let imgIndex = 0;
+const photos = ["img1.jpg", "img2.jpg", ];
+setInterval(() => {
+  imgIndex = (imgIndex + 1) % photos.length;
+  document.getElementById("heroSlide").src = photos[imgIndex];
+}, 3500);
+
+/* ---- SCROLL FADE ---- */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if (top < window.innerHeight - 70) sec.classList.add("visible");
+  });
+});
+
+document.querySelectorAll(".skill-card").forEach(card => {
+  card.addEventListener("mouseover", () => {
+    card.style.background = "linear-gradient(135deg, #ff0048, #34005c)";
+  });
+  card.addEventListener("mouseout", () => {
+    card.style.background = "#111";
+  });
+});
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
